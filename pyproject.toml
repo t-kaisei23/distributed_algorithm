@@ -23,7 +23,7 @@ json = [
 [project.scripts]
 # Add your own CLI entry points here (e.g., run-my-algo)
 run-bcast = "broadcast.run_bcast:main"
-run-my-algo = "my_algo.run_my_algo:main"
+run-pif = "pif.run_pif:main"
 
 [build-system]
 requires = ["uv_build>=0.9.28,<0.10.0"]
