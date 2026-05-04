@@ -4,7 +4,7 @@ Template algorithm implementation.
 Replace MyAlgorithm, MyState, MyMessage, and MySignal with your own types.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Sequence
 
 from dapy.core import Algorithm, Event, Message, Pid, Signal, State

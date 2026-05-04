@@ -7,7 +7,7 @@ Or: uv run python -m my_algo.run_my_algo
 from pathlib import Path
 from dapy.core import Asynchronous, Ring, System, Pid
 from dapy.sim import Settings, Simulator
-from .algorithm import PIFAlgorithm, Start, PIFComplete
+from .algorithm import PIFAlgorithm, Start
 
 
 def main() -> None:

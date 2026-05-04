@@ -5,11 +5,10 @@ Run with: uv run run-my-algo
 Or: uv run python -m my_algo.run_my_algo
 """
 
-from dapy.core import Asynchronous, Ring, System
-from dapy.sim import Settings
-
-# from .algorithm import MyAlgorithm, MySignal
-
+from pathlib import Path
+from dapy.core import Asynchronous, Ring, System, Pid
+from dapy.sim import Settings, Simulator
+from .algorithm import PIFAlgorithm, Start
 
 def main() -> None:
     system = System(

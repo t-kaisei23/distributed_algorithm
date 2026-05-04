@@ -37,7 +37,7 @@ class PIFMessage(Message):
 
 
 @dataclass(frozen=True)
-class Start(Signal):
+class PIFStart(Signal):
     """Local signal delivered to a process."""
 
     # Add your signal fields here
@@ -63,7 +63,7 @@ class PIFAlgorithm(Algorithm[PIFState]):
     def on_event(self, old_state: PIFState, event: Event) -> tuple[PIFState, Sequence[Event]]:
         neighbors = self.system.topology.neighbors_of(old_state.pid)
         match event:
-            case Start(_):
+            case PIFStart(_):
                 return self._initiate_PIF(old_state, value={old_state.pid}, data="")
             case PIFMessage(_, sender, MessageType.GO, data):
                 if old_state.parent is None:

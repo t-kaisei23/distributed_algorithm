@@ -3,7 +3,7 @@
 from dapy.core import Asynchronous, Pid, Ring, System
 from dapy.sim import Settings, Simulator
 
-from PIF.algorithm import PIFAlgorithm, PIFState, Start
+from pif.algorithm import PIFAlgorithm, PIFState, Start
 
 
 def test_pif_reaches_all_processes_and_builds_a_tree() -> None:
@@ -26,13 +26,13 @@ def test_pif_reaches_all_processes_and_builds_a_tree() -> None:
         assert isinstance(state, PIFState)
 
         if pid == initiator:
-            assert state.parent == initiator
-            root_children = state.children
-            root_collected_values = state.collected_values
+            assert state.context.parent == initiator
+            root_children = state.context.children
+            root_collected_values = state.context.collected_values
         else:
-            assert state.parent is not None
+            assert state.context.parent is not None
 
-        assert state.expected_messages == 0
+        assert state.context.expected_messages == 0
 
     assert root_children
     assert len(root_collected_values) == 5
